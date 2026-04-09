@@ -1,0 +1,146 @@
+# Exercícios em Java
+
+---
+
+## Exercício 1: Repetir Frase com While
+
+Pede uma frase e um número, repete a frase esse número de vezes.
+
+```java
+import javax.swing.JOptionPane;
+
+public class Main {
+    public static void main(String[] args) {
+        String frase = JOptionPane.showInputDialog("Digite uma frase:");
+        int numero = Integer.parseInt(JOptionPane.showInputDialog("Digite um número inteiro:"));
+        int i = 0;
+        while (i < numero) {
+            JOptionPane.showMessageDialog(null, frase);
+            i++;
+        }
+    }
+}
+```
+
+1. Pede a frase ao usuário
+2. Pede o número e converte para inteiro com `Integer.parseInt`
+3. O `while` repete enquanto `i < numero`, mostrando a frase a cada volta
+
+---
+
+## Exercício 2: Exibir Números de 1 a 100 com Do-While
+
+Mostra os números de 1 a 100 um por vez usando `do-while`.
+
+```java
+import javax.swing.JOptionPane;
+
+public class exercicio2 {
+    public static void main(String[] args) {
+        int numero = 1;
+        do {
+            JOptionPane.showMessageDialog(null, numero);
+            numero++;
+        } while (numero <= 100);
+    }
+}
+```
+
+1. `numero = 1` → começa do 1
+2. O bloco `do { }` executa **antes** de verificar a condição
+3. Mostra o número na janela e incrementa
+4. Verifica `numero <= 100` → se verdade, repete; se falso, para
+
+> O `do-while` sempre executa pelo menos uma vez, diferente do `while`.
+
+---
+
+## Exercício 3: Imprimir Números Pares de 33 a 57
+
+Percorre os números de 33 a 57 e imprime apenas os pares.
+
+```java
+public class Exercicio3 {
+    public static void main(String[] args) {
+        int i = 33;
+        while (i <= 57) {
+            if (i % 2 == 0) {
+                System.out.println(i);
+            }
+            i++;
+        }
+    }
+}
+```
+
+1. `i = 33` → começa no 33
+2. O `while` repete enquanto `i <= 57`
+3. `i % 2 == 0` verifica se o número é par (resto da divisão por 2 é zero)
+4. Se par, imprime; se ímpar, pula
+5. `i++` avança para o próximo número
+
+---
+
+## Exercício 4: Média Aritmética de 1 a 1000
+
+Calcula e mostra a média aritmética dos números inteiros de 1 a 1000.
+
+```java
+public class Exercicio4 {
+    public static void main(String[] args) {
+        int numero = 1;
+        int soma = 0;
+        int quantidade = 0;
+
+        while (numero <= 1000) {
+            soma = soma + numero;
+            quantidade = quantidade + 1;
+            numero = numero + 1;
+        }
+
+        double media = (double) soma / quantidade;
+        System.out.println("Média: " + media);
+    }
+}
+```
+
+1. `soma = 0` e `quantidade = 0` → acumuladores
+2. O `while` repete enquanto `numero <= 1000`
+3. A cada volta: soma o número, conta +1, avança para o próximo
+4. `(double) soma / quantidade` → converte para decimal antes de dividir
+
+> Sem `(double)`, Java divide inteiro por inteiro e corta o decimal: `500500 / 1000 = 500`. Com ele: `500.5`.
+
+---
+
+## Exercício 5: Soma de Números em uma Faixa
+
+Pede um número inicial e um final, calcula a soma de todos os inteiros dentro da faixa (incluindo os extremos).
+
+```java
+import javax.swing.JOptionPane;
+
+public class Main {
+    public static void main(String[] args) {
+        int inicio = Integer.parseInt(JOptionPane.showInputDialog("Digite o número inicial:"));
+        int fim = Integer.parseInt(JOptionPane.showInputDialog("Digite o número final:"));
+
+        int soma = 0;
+        int i = inicio;
+        while (i <= fim) {
+            soma += i;
+            i++;
+        }
+
+        JOptionPane.showMessageDialog(null, "A soma de " + inicio + " até " + fim + " é: " + soma);
+    }
+}
+```
+
+1. Pede o número inicial e o final via `JOptionPane`
+2. `soma = 0` → acumulador
+3. `i = inicio` → começa o contador a partir do número inicial
+4. O `while` usa `<=` para incluir o número final na soma
+5. `soma += i` acumula cada número; `i++` avança para o próximo
+
+> Com `<` em vez de `<=`, o número final seria excluído da soma.
